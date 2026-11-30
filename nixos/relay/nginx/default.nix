@@ -31,6 +31,12 @@ in
     };
   };
 
+  services.nginx.virtualHosts."_" = {
+    default = true;
+    rejectSSL = true;
+    locations."/".return = "301 https://${domainName}$request_uri";
+  };
+
   systemd.tmpfiles.rules = [
     "d /var/www/${domainName} 0755 xiej users -"
   ];

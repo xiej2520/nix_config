@@ -80,6 +80,7 @@ let
   services = {
     # automatic-timezoned.enable = true;
     displayManager.enable = true;
+    displayManager.defaultSession = "plasma";
     earlyoom.enable = true;
     fstrim.enable = true;
     fwupd.enable = true;

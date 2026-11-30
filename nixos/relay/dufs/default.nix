@@ -65,6 +65,6 @@
   };
 
   systemd.tmpfiles.rules = [
-    "d /srv/dufs 0750 dufs dufs -"
+    "d /srv/dufs 2770 dufs dufs -"
   ];
 }

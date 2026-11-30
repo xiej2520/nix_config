@@ -91,3 +91,11 @@ nh clean all --optimise
 11.3 GiB freed by hard-linking 774221 files
 ```
 
+## 2026-11-26 clean all gc roots
+```sh
+> Performing garbage collection on the nix store
+127368 store paths deleted, 269.4 GiB freed
+> Optimising the nix store
+4.3 GiB freed by hard-linking 576711 files
+```
+

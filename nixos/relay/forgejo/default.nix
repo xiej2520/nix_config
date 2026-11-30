@@ -37,6 +37,7 @@ in
         FROM = "noreply@${srv.DOMAIN}";
         USER = "noreply@${srv.DOMAIN}";
       };
+      session.COOKIE_SECURE = true;
 
       #"cron.update_mirrors".SCHEDULE = "@every 8h";
       #mirror = {

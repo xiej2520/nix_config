@@ -31,6 +31,8 @@
 
   (setq mode-require-final-newline nil)
   (setq scroll-margin 4 scroll-conservatively 101)
+  ;; full tree-sitter highlighting (function calls, properties, operators), like Doom
+  (setq treesit-font-lock-level 4)
   (global-hl-line-mode 1)
   (global-display-line-numbers-mode 1)
   (electric-pair-mode 1)
@@ -74,9 +76,8 @@
     :global-prefix "C-SPC")
 
   (leader-keys
-    "x" '(execute-extended-command :which-key "execute command")
+    ":" '(execute-extended-command :which-key "M-x")
     "r" '(restart-emacs :which-key "restart emacs")
-    "i" '((lambda () (interactive) (find-file user-init-file)) :which-key "open init file")
 
     ;; Buffer
     "b" '(:ignore t :which-key "buffer")
@@ -118,8 +119,7 @@
   (leader-keys
     "g" '(:ignore t :which-key "git")
     "g <escape>" '(keyboard-escape-quit :which-key t)
-    "g g" '(magit-status :which-key "status")
-    "g l" '(magit-log :which-key "log"))
+    "g g" '(magit-status :which-key "status"))
   (general-def transient-map
     "<escape>" #'transient-quit-one))
 
@@ -137,7 +137,8 @@
 (use-package vterm-toggle
   :general
   (leader-keys
-    "'" '(vterm-toggle :which-key "terminal")))
+    "o" '(:ignore t :which-key "open")
+    "o t" '(vterm-toggle :which-key "terminal")))
 
 (use-package treemacs
   :general

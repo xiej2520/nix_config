@@ -41,6 +41,9 @@ in
       thunderbird
       unstable.typst
 
+      nerd-fonts.symbols-only
+      symbola
+
       xwayland-satellite
     ]);
   # additional kde configuration:

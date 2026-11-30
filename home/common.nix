@@ -123,6 +123,9 @@ in
   # symlink configuration, use git subtree since submodules won't get copied
   home.file.".config/nvim".source = symlink /nvim_config/nvim;
 
+  #home.file.".config/emacs/init.el".source = symlink /emacs_basic/init.el;
+  #home.file.".config/emacs/prismatic-pink-theme.el".source = symlink /emacs_basic/prismatic-pink-theme.el;
+
   programs.direnv = {
     enable = true;
     enableBashIntegration = true;

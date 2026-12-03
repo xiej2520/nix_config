@@ -99,3 +99,12 @@ nh clean all --optimise
 4.3 GiB freed by hard-linking 576711 files
 ```
 
+## 2026-12-03 FW13Pro
+```sh
+sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +3
+nh clean all --optimise
+> Performing garbage collection on the nix store
+102072 store paths deleted, 144.6 GiB freed
+> Optimising the nix store
+2.9 GiB freed by hard-linking 330886 files
+```

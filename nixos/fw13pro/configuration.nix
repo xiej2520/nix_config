@@ -98,6 +98,7 @@ let
     desktopManager.plasma6.enable = true;
     displayManager.plasma-login-manager.enable = true;
 
+    intel-lpmd.enable = true;
     power-profiles-daemon.enable = true;
     printing.enable = true;
     pipewire = {

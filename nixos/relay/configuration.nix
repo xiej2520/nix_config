@@ -42,7 +42,6 @@ in
         efiSysMountPoint = "/boot";
       };
     };
-    initrd.systemd.enable = true;
   };
 
   boot.kernel.sysctl = {

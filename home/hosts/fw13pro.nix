@@ -39,7 +39,7 @@ in
       hid-tools # touchpad
       obs-studio
       thunderbird
-      unstable.typst
+      typst
 
       nerd-fonts.symbols-only
       symbola

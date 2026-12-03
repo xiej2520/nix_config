@@ -16,10 +16,7 @@ let
     mpv
     spotify
     transmission_4-qt
-    # add dav1d for AV1 playback
-    (vlc.overrideAttrs (old: {
-      buildInputs = old.buildInputs ++ [ dav1d ];
-    }))
+    vlc
 
     wine
     wl-clipboard-rs
@@ -71,11 +68,11 @@ let
     #ghidra
     #github-desktop
     imhex
-    jetbrains.idea
+    intellij-idea
     kdePackages.kompare
     kdePackages.kontrast
     #okteta
-    unstable.typst
+    typst
     # jdt-language-server # for zed
   ];
 
@@ -101,7 +98,7 @@ let
 
   minecraftPackages = with pkgs; [
     cubiomes-viewer
-    unstable.mcaselector
+    mcaselector
     prismlauncher
   ];
 

@@ -16,11 +16,6 @@
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
     #nixos-wsl.url = "github:nix-community/nixos-wsl";
 
-    noctalia = {
-      url = "github:noctalia-dev/noctalia/cachix";
-      #inputs.nixpkgs.follows = "nixpkgs"; # avoid rebuild because input differs from cachix
-    };
-
     disko = {
       url = "github:nix-community/disko/v1.13.0";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -114,6 +114,29 @@
 (use-package rainbow-delimiters
   :hook (prog-mode . rainbow-delimiters-mode))
 
+(use-package whitespace
+  :ensure nil
+  :init
+  (setq whitespace-global-modes '(prog-mode conf-mode markdown-mode org-mode))
+  :config
+  (setq whitespace-style '(face spaces space-mark tabs tab-mark trailing newline newline-mark)
+        whitespace-display-mappings
+        '((space-mark ?\s [?·] [?.])
+          (space-mark ?\u00A0 [?¤] [?_])
+          (tab-mark ?\t [?› ?\t] [?> ?\t])
+          (newline-mark ?\n [?¬ ?\n] [?$ ?\n])
+        )
+  )
+  (global-whitespace-mode 1)
+)
+
+(with-eval-after-load 'org
+  (setq org-startup-indented nil
+        org-hide-leading-stars nil
+        org-link-descriptive nil
+  )
+)
+
 (use-package magit
   :general
   (leader-keys
@@ -128,10 +151,34 @@
   :config
   (evil-collection-init))
 
+(use-package evil-org
+  :after org
+  :hook (org-mode . evil-org-mode)
+  :init
+  ;; `o'/`O' on a list item start a sibling item
+  (setq evil-org-special-o/O '(table-row item))
+  :config
+  (require 'evil-org-agenda)
+  (evil-org-agenda-set-keys)
+)
+
 (use-package vterm
   :ensure nil
   :custom (vterm-shell "fish")
   :hook (vterm-mode . (lambda () (display-line-numbers-mode -1)))
+  :general
+  ;; Make insert mode behave like a regular terminal and pass through these keybinds
+  ;; Add C-<escape> keybind to return to evil normal state
+  (general-define-key
+    :states 'insert
+    :keymaps 'vterm-mode-map
+    "C-c"        #'vterm--self-insert
+    "C-x"        #'vterm--self-insert
+    "C-h"        #'vterm--self-insert
+    "C-g"        #'vterm--self-insert
+    "<escape>"   #'vterm--self-insert
+    "C-<escape>" #'evil-normal-state
+  )
 )
 
 (use-package vterm-toggle
@@ -158,6 +205,18 @@
   :after treemacs
   :config
   (treemacs-load-theme "nerd-icons")
+)
+
+;; Keep the terminal's own mouse selection in terminal Emacs (31+ turns this on)
+(xterm-mouse-mode -1)
+
+;; Terminal Emacs: bar cursor in insert state and system clipboard (wl-copy),
+;; like Doom's :os tty module
+(use-package evil-terminal-cursor-changer
+  :hook (tty-setup . evil-terminal-cursor-changer-activate)
+)
+(use-package xclip
+  :hook (tty-setup . xclip-mode)
 )
 
 (add-to-list 'auto-mode-alist '("\\.rs\\'" . rust-ts-mode))

@@ -46,6 +46,9 @@
        magit
        tree-sitter
 
+       :os
+       tty
+
        :lang
        (cc +lsp +tree-sitter)
        data

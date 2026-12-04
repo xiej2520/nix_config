@@ -17,8 +17,20 @@
 
 (add-hook! 'prog-mode-hook #'rainbow-delimiters-mode)
 
+(xterm-mouse-mode -1) ;; keep terminal's mouse selection in TUI
+
 (after! vterm
   (setq vterm-shell "fish")
+  ;; Make insert mode behave like a regular terminal and pass through these keybinds
+  ;; Add C-<escape> keybind to return to evil normal state
+  (map! :map vterm-mode-map
+        :i "C-c"        #'vterm--self-insert
+        :i "C-x"        #'vterm--self-insert
+        :i "C-h"        #'vterm--self-insert
+        :i "C-g"        #'vterm--self-insert
+        :i "<escape>"   #'vterm--self-insert
+        :i "C-<escape>" #'evil-normal-state
+  )
 )
 
 (after! transient
@@ -56,6 +68,32 @@
       :nvm "C-k" #'evil-window-up
       :nvm "C-l" #'evil-window-right
 )
+
+(after! whitespace
+  (setq whitespace-style '(face spaces space-mark tabs tab-mark trailing newline newline-mark)
+        whitespace-display-mappings
+        '((space-mark ?\s [?·] [?.])
+          (space-mark ?\u00A0 [?¤] [?_])
+          (tab-mark ?\t [?› ?\t] [?> ?\t])
+          (newline-mark ?\n [?¬ ?\n] [?$ ?\n])
+        )
+  )
+)
+(setq whitespace-global-modes '(prog-mode conf-mode markdown-mode org-mode))
+;; Turn on whitespace mode before the first file's major mode, otherwise Doom's
+;; indentation hook makes the buffer use a local `whitespace-style'.
+(global-whitespace-mode +1)
+
+;; Make org files look like regular text files
+(after! org
+  (setq org-startup-indented nil
+        org-hide-leading-stars nil
+        org-link-descriptive nil
+  )
+)
+
+;; `o'/`O' on a list item start a sibling item
+(setq evil-org-special-o/O '(table-row item))
 
 ;(setq envrc-async t)
 

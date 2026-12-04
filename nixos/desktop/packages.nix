@@ -30,6 +30,7 @@ let
     firefox.enable = true;
 
     fish.enable = true;
+    kdeconnect.enable = true;
     neovim = {
       enable = true;
       defaultEditor = true;

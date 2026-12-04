@@ -62,6 +62,7 @@ let
   programs = {
     firefox.enable = true;
     dconf.enable = true;
+    kdeconnect.enable = true;
     neovim = {
       enable = true;
       defaultEditor = true;
@@ -132,19 +133,6 @@ let
     networkmanager.enable = true;
     firewall = {
       enable = true;
-      allowedTCPPortRanges = [
-        # kdeconnect
-        {
-          from = 1714;
-          to = 1764;
-        }
-      ];
-      allowedUDPPortRanges = [
-        {
-          from = 1714;
-          to = 1764;
-        }
-      ];
       allowedUDPPorts = [ 4242 ];
       trustedInterfaces = [
         "virbr0" # virt-manager

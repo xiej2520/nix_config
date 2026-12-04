@@ -1,9 +1,13 @@
-{ lib, pkgs, config, domainName, ... }:
+{ config, domainName, ... }:
 let
   cfg = config.services.forgejo;
   srv = cfg.settings.server;
 in
 {
+  imports = [
+    ./runner.nix
+  ];
+
   services.forgejo = {
     enable = true;
     database.type = "postgres";

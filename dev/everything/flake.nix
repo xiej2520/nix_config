@@ -2,7 +2,7 @@
 # nix develop
 {
   description = "A nix flake with some dev toolchains";
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+  inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   outputs =
     { self, nixpkgs }:
     let

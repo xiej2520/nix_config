@@ -104,7 +104,7 @@ in
       gparted
 
       llama-cpp-custom
-      llama-swap-custom
+      #llama-swap
     ]);
 
   fonts = {

@@ -1,5 +1,4 @@
 {
-  pkgs,
   ...
 }:
 {
@@ -17,20 +16,9 @@
     };
   };
 
-  ### desktop environment
-  # enable the x11 windowing system.
-  # you can disable this if you're only using the wayland session.
-  services.xserver.enable = true;
-
   # enable KDE Plasma
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
-
-  # configure keymap in x11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
 
   hardware.bluetooth = {
     enable = true;
@@ -49,10 +37,6 @@
     # includes OpenGL, Vulkan, VA-API drivers
     enable = true;
     enable32Bit = true;
-
-    extraPackages = with pkgs; [
-      #
-    ];
   };
 
   services.earlyoom.enable = true;
@@ -64,8 +48,6 @@
   # enable cups to print documents
   services.printing.enable = true;
 
-  # enable sound with pipewire.
-  services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;

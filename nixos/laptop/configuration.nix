@@ -103,7 +103,6 @@ let
       alsa.support32Bit = true;
       pulse.enable = true;
     };
-    pulseaudio.enable = false;
 
     xserver.videoDrivers = [ "nvidia" ];
     udisks2.enable = true;
@@ -135,11 +134,10 @@ let
         emoji = [ "twitter-color-emoji" ];
         monospace = [ "iMWritingMono Nerd Font" ];
       };
-      useEmbeddedBitmaps = true;
     };
     packages = with pkgs; [
       nerd-fonts.im-writing
-      iosevka
+      #iosevka
       monocraft
       twitter-color-emoji
     ];

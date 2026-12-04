@@ -63,6 +63,11 @@ let
     firefox.enable = true;
     dconf.enable = true;
     kdeconnect.enable = true;
+    kde-pim = {
+      kmail = false;
+      kontact = false;
+      merkuro = false;
+    };
     neovim = {
       enable = true;
       defaultEditor = true;
@@ -107,7 +112,6 @@ let
       alsa.support32Bit = true;
       pulse.enable = true;
     };
-    pulseaudio.enable = false;
 
     udisks2.enable = true;
     upower.enable = true;
@@ -147,7 +151,6 @@ let
         emoji = [ "twitter-color-emoji" ];
         monospace = [ "iMWritingMono Nerd Font" ];
       };
-      useEmbeddedBitmaps = true;
     };
     packages = with pkgs; [
       nerd-fonts.im-writing

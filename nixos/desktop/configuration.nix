@@ -55,6 +55,8 @@
   virtualisation.spiceUSBRedirection.enable = true;
 
   programs.ssh.startAgent = true;
+  # defaults to services.xserver.enable; jj/git commit signing needs ksshaskpass
+  programs.ssh.enableAskPassword = true;
 
   users.users = {
     xiej = {

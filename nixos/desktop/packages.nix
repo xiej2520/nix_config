@@ -24,6 +24,7 @@ let
 
     fish.enable = true;
     kdeconnect.enable = true;
+    kde-pim.enable = false; # no akonadi, kmail, kontact, merkuro
     neovim = {
       enable = true;
       defaultEditor = true;
@@ -106,7 +107,6 @@ in
         monospace = [ "iMWritingMono Nerd Font" ];
         #sansSerif = ["Lexend Deca"];
       };
-      useEmbeddedBitmaps = true;
     };
     packages = with pkgs; [
       nerd-fonts.im-writing # default, no ligatures

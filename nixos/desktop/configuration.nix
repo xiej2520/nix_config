@@ -33,6 +33,11 @@
     "nofail"
     "x-systemd.automount"
   ];
+  fileSystems."/".options = [ "compress=zstd:1" ];
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+  };
 
   nix.settings = {
     # STOP OOM

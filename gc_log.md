@@ -8,6 +8,8 @@ sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +5
 sudo nix-collect-garbage --delete-older-than 3d
 # optimize nix store
 sudo nix-store --optimise
+# collect **all roots** and optimize
+nh clean all --optimise
 ```
 
 ## 2026-05-30 gc

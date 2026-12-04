@@ -1,46 +1,43 @@
-{ domainName, ... }:
+{ lib, domainName, ... }:
 {
-  # uid must be set for a rootless oci-container (XDG_RUNTIME_DIR=/run/user/<uid>)
-  users.groups.dufs = { };
-  users.users.dufs = {
-    isSystemUser = true;
-    uid = 990;
-    group = "dufs";
-    home = "/var/lib/dufs-container";
-    createHome = true;
-    homeMode = "0700";
-    autoSubUidGidRange = true;
-    linger = true;
+  # See setup steps in ./dufs.env.example to set up credentials
+  services.dufs = {
+    enable = true;
+    servePath = "/srv/dufs";
+    environmentFile = "/etc/dufs/dufs.env";
+    settings = {
+      assets = "${./assets}";
+
+      allow-all = false;
+      allow-upload = true;
+      allow-delete = true;
+      allow-search = true;
+      allow-symlink = false;
+      allow-archive = true;
+      allow-hash = true;
+
+      enable-cors = false;
+      render-index = false;
+    };
   };
 
-  virtualisation.oci-containers = {
-    backend = "podman";
+  # keep the uid of the old container user so existing files stay owned by dufs
+  users.users.dufs.uid = 990;
 
-    containers.dufs = {
-      image = "sigoden/dufs:v0.47.0";
-
-      # image has no USER, so container root maps to host user `dufs`
-      podman.user = "dufs";
-
-      ports = [
-        "127.0.0.1:5000:5000"
-      ];
-
-      volumes = [
-        "/srv/dufs:/data"
-        # Create the private config file with the steps in ./dufs.yaml
-        "/etc/dufs/dufs.yaml:/config/dufs.yaml:ro"
-        "${./assets}:/assets:ro"
-      ];
-
-      cmd = [
-        "/data"
-        "--config"
-        "/config/dufs.yaml"
-        "--assets"
-        "/assets"
-      ];
-    };
+  systemd.services.dufs.serviceConfig = {
+    # Allow dufs group (xiej user) to read dufs /src/dufs
+    UMask = lib.mkForce "0007";
+    # extra hardening on top of the module's
+    ProtectHome = true;
+    ProtectProc = "invisible";
+    ProcSubset = "pid";
+    PrivateUsers = true;
+    SystemCallFilter = [
+      "@system-service"
+      "~@privileged"
+      "~@resources"
+    ];
+    SystemCallArchitectures = "native";
   };
 
   services.nginx.virtualHosts."files.${domainName}" = {

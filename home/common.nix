@@ -96,6 +96,9 @@ in
   programs.alacritty.enable = true;
   xdg.configFile."alacritty".source = symlink /alacritty;
 
+  programs.zellij.enable = true;
+  xdg.configFile."zellij".source = symlink /zellij;
+
   xdg.configFile."yakuakerc".source = symlink /yakuakerc;
   xdg.dataFile."konsole".source = symlink /konsole;
 

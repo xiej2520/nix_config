@@ -18,13 +18,6 @@ let
     ]
   );
 
-  kdePackages = (
-    with pkgs.kdePackages;
-    [
-      sddm-kcm
-    ]
-  );
-
   ### Programs (with configuration options)
   programs = {
     firefox.enable = true;
@@ -96,7 +89,6 @@ in
   # Packages installed in system profile
   environment.systemPackages =
     basePackages
-    ++ kdePackages
     ++ pythonPackages
     ++ (with pkgs; [
       distrobox
@@ -111,7 +103,7 @@ in
     fontconfig = {
       defaultFonts = {
         emoji = [ "twitter-color-emoji" ];
-        monospace = [ "iA-Writer" ];
+        monospace = [ "iMWritingMono Nerd Font" ];
         #sansSerif = ["Lexend Deca"];
       };
       useEmbeddedBitmaps = true;

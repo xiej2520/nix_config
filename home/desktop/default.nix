@@ -8,8 +8,10 @@ let
 
     kdePackages.kclock
     #kdePackages.kimageformats # tga doesn't work?
+    kdePackages.yakuake
 
     lan-mouse
+    mission-center
     onedrivegui
     qdirstat
 
@@ -47,10 +49,6 @@ let
   # turns out nix really doesn't like this being called kdePackages
   # expected a set but found a list: [ <<thunk>> <<thunk>> ... ]
   kdeConfigPackages = with pkgs; [
-    kdePackages.dolphin-plugins
-    kdePackages.kdeplasma-addons
-    kdePackages.plasma-nm
-    kdePackages.yakuake
     klassy
     unstable.plasma-panel-colorizer
   ];
@@ -86,13 +84,16 @@ let
   ];
 
   fontPackages = with pkgs; [
+    iosevka-legible
+    lexend
+
+    nerd-fonts.symbols-only
+
     noto-fonts
     noto-fonts-cjk-serif
     noto-fonts-color-emoji
     noto-fonts-emoji-blob-bin
-    font-awesome
-    iosevka-legible
-    lexend
+
     twitter-color-emoji
   ];
 

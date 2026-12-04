@@ -133,7 +133,7 @@ let
     fontconfig = {
       defaultFonts = {
         emoji = [ "twitter-color-emoji" ];
-        monospace = [ "iA-Writer" ];
+        monospace = [ "iMWritingMono Nerd Font" ];
       };
       useEmbeddedBitmaps = true;
     };

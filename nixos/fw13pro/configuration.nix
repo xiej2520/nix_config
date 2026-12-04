@@ -94,7 +94,7 @@ let
       };
     };
 
-    # enable the kde plasma desktop environment.
+    # enable KDE Plasma
     desktopManager.plasma6.enable = true;
     displayManager.plasma-login-manager.enable = true;
 
@@ -145,7 +145,7 @@ let
     fontconfig = {
       defaultFonts = {
         emoji = [ "twitter-color-emoji" ];
-        monospace = [ "iA-Writer" ];
+        monospace = [ "iMWritingMono Nerd Font" ];
       };
       useEmbeddedBitmaps = true;
     };

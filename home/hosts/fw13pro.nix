@@ -41,9 +41,6 @@ in
       thunderbird
       typst
 
-      nerd-fonts.symbols-only
-      symbola
-
       xwayland-satellite
     ]);
   # additional kde configuration:
@@ -91,7 +88,6 @@ in
   };
 
   services.easyeffects.enable = true;
-  services.kdeconnect.enable = true;
 
   services.udiskie = {
     enable = true;

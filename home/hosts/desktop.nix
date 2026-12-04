@@ -86,8 +86,6 @@ in
     };
   };
 
-  services.kdeconnect.enable = true;
-
   # try to get newly installed programs to show up in KDE Application Launcher
   home.activation.linkDesktopApplications = {
     after = [

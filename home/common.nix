@@ -143,8 +143,8 @@ in
       enable = true;
       defaultFonts = {
         emoji = [ "twitter-color-emoji" ];
-        #monospace = [ "iA-Writer" ];
-        monospace = [ "IosevkaLegible" ];
+        #monospace = [ "iMWritingMono Nerd Font" ];
+        monospace = [ "IosevkaLegible" "Symbols Nerd Font Mono"];
         sansSerif = [ "Lexend Deca" ];
       };
     };

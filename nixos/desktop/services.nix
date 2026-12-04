@@ -1,11 +1,7 @@
 {
   pkgs,
-  lib,
   ...
 }:
-let
-  wallpaperPackage = ./wallpaper.png;
-in
 {
   ### services (programs in background):
 
@@ -26,22 +22,9 @@ in
   # you can disable this if you're only using the wayland session.
   services.xserver.enable = true;
 
-  # enable the kde plasma desktop environment.
+  # enable KDE Plasma
   services.desktopManager.plasma6.enable = true;
-  #displayManager.plasma-login-manager.enable = true;
-  services.displayManager.sddm = {
-    enable = lib.mkDefault true;
-    theme = "breeze";
-    wayland.enable = true;
-  };
-
-  environment.systemPackages = [
-    (pkgs.writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
-      [General]
-      background = "${wallpaperPackage}"
-    '')
-  ];
-
+  services.displayManager.plasma-login-manager.enable = true;
 
   # configure keymap in x11
   services.xserver.xkb = {

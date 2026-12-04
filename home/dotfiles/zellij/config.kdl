@@ -75,13 +75,11 @@ web_client {
  
 // Choose the base input mode of zellij.
 // Default: normal
-// 
-// default_mode "locked"
+default_mode "locked"
  
 // Choose the path to the default shell that zellij will use for opening new panes
 // Default: $SHELL
-// 
-// default_shell "fish"
+default_shell "fish"
  
 // Choose the path to override cwd that zellij will use for opening new panes
 // 
@@ -489,3 +487,62 @@ web_client {
 // Whether to show the current mode's keys in a corner while the bar that would show them is hidden
 // default is true
 // mode_hints_when_bars_hidden false
+
+
+// zellij interface theme
+themes {
+    alacritty {
+        fg "#D0D0D0"
+        bg "#4C1630"
+        black "#101014"
+        red "#E05555"
+        green "#60D455"
+        yellow "#F0CC60"
+        blue "#5D88F0"
+        magenta "#D85CCF"
+        orange "#F0CC60"
+        cyan "#40D0D0"
+        white "#F0F0F0"
+    }
+}
+theme "alacritty"
+
+terminal {
+    font "IosevkaLegible"
+
+    // Alacritty ANSI palette for `zellij terminal`
+    theme {
+        foreground "#D0D0D0"
+        background "#101014"
+        cursor "#E0E0E0"
+        black "#606064"
+        red "#E05555"
+        green "#60D455"
+        yellow "#F0CC60"
+        blue "#5D88F0"
+        magenta "#D85CCF"
+        cyan "#40D0D0"
+        white "#F0F0F0"
+        bright_black "#777777"
+        bright_red "#FF5050"
+        bright_green "#70F648"
+        bright_yellow "#F4DD28"
+        bright_blue "#50A0FF"
+        bright_magenta "#D85CF8"
+        bright_cyan "#2EEBEB"
+        bright_white "#FFFFFF"
+    }
+}
+
+// Alt+a for locking/unlocking, and disable all keys when locked.
+// Swap Alt/Ctrl, Alt+letter for modes, Ctrl+letter for quick action.
+keybinds preset="default" primary="Alt" secondary="Ctrl" {
+    locked {
+        unbind "Alt g"
+        bind "Alt a" { SwitchToMode "Normal"; }
+    }
+    shared_except "locked" {
+        unbind "Alt g"
+        bind "Alt a" { SwitchToMode "Locked"; }
+    }
+}

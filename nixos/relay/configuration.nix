@@ -25,7 +25,6 @@ in
     ./memos
     ./dufs
     ./minecraft
-    ./pg-upgrade.nix
   ];
 
   _module.args = {
@@ -159,5 +158,5 @@ in
 
   # https://wiki.nixos.org/wiki/FAQ/When_do_I_update_stateVersion
   # https://nixos.org/manual/nixos/stable/release-notes
-  system.stateVersion = "26.05"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 }

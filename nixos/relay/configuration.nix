@@ -25,6 +25,7 @@ in
     ./memos
     ./dufs
     ./minecraft
+    ./pg-upgrade.nix
   ];
 
   _module.args = {

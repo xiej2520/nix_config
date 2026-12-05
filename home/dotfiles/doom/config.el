@@ -17,7 +17,11 @@
 
 (add-hook! 'prog-mode-hook #'rainbow-delimiters-mode)
 
-(xterm-mouse-mode -1) ;; keep terminal's mouse selection in TUI
+;; Enable mouse in all terminals (zellij)
+(add-hook 'tty-setup-hook #'xterm-mouse-mode)
+
+;; Each window gets tabs for the buffers it has recently shown
+(global-tab-line-mode +1)
 
 (after! vterm
   (setq vterm-shell "fish")
@@ -50,16 +54,22 @@
       "g <escape>" #'keyboard-escape-quit
 )
 
-(map! :map prog-mode-map
-      :n "<tab>" #'evil-shift-right-line
-      :n "<backtab>" #'evil-shift-left-line
-      :i "<tab>" (cmds! (and (modulep! :editor snippets)
-                             (yas-maybe-expand-abbrev-key-filter 'yas-expand))
-                        #'yas-expand
-                        #'tab-to-tab-stop)
-      :i "<backtab>" #'evil-shift-left-line
-      :v "<tab>" ">gv"
-      :v "<backtab>" "<gv"
+(let ((insert-tab (cmds! (and (modulep! :editor snippets)
+                              (yas-maybe-expand-abbrev-key-filter 'yas-expand))
+                         #'yas-expand
+                         #'tab-to-tab-stop)))
+  ;; Terminals send TAB instead of <tab>, bind both.
+  (map! :map prog-mode-map
+        :n "<tab>" #'evil-shift-right-line
+        :n "TAB" #'evil-shift-right-line
+        :n "<backtab>" #'evil-shift-left-line
+        :i "<tab>" insert-tab
+        :i "TAB" insert-tab
+        :i "<backtab>" #'evil-shift-left-line
+        :v "<tab>" ">gv"
+        :v "TAB" ">gv"
+        :v "<backtab>" "<gv"
+  )
 )
 
 (map! :map general-override-mode-map
@@ -94,6 +104,14 @@
 
 ;; `o'/`O' on a list item start a sibling item
 (setq evil-org-special-o/O '(table-row item))
+
+;; Tree-sitter already colors comments and strings, and Eglot's faces would
+;; cover whitespace-mode's marks
+(after! eglot
+  (setq eglot-semantic-token-types
+        (seq-difference eglot-semantic-token-types '("comment" "string"))
+  )
+)
 
 ;(setq envrc-async t)
 

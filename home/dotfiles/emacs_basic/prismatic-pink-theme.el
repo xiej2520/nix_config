@@ -107,7 +107,7 @@
    `(lazy-highlight ((t (:foreground ,fg :background ,bg-search))))
    `(match ((t (:foreground ,pink :weight bold))))
    `(show-paren-match ((t (:foreground ,hot :weight bold))))
-   `(show-paren-mismatch ((t (:foreground ,bg :background ,red))))
+   `(show-paren-mismatch ((t (:foreground ,red :background ,bg-error :weight bold))))
    `(completions-common-part ((t (:foreground ,pink :weight bold))))
    `(completions-first-difference ((t (:foreground ,fg :weight bold))))
    `(completions-annotations ((t (:foreground ,fg-muted))))
@@ -326,8 +326,8 @@
    `(rainbow-delimiters-depth-7-face ((t (:foreground ,green))))
    `(rainbow-delimiters-depth-8-face ((t (:foreground ,blue))))
    `(rainbow-delimiters-depth-9-face ((t (:foreground ,bracket-yellow))))
-   `(rainbow-delimiters-unmatched-face ((t (:foreground ,bg :background ,red))))
-   `(rainbow-delimiters-mismatched-face ((t (:foreground ,bg :background ,red))))
+   `(rainbow-delimiters-unmatched-face ((t (:foreground ,red :background ,bg-error :weight bold))))
+   `(rainbow-delimiters-mismatched-face ((t (:foreground ,red :background ,bg-error :weight bold))))
 
    ;; Packages from the nvim port list, ready for when they're installed
    `(corfu-default ((t (:foreground ,fg :background ,bg-alt))))

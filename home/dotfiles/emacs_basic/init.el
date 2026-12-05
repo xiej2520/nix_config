@@ -207,8 +207,8 @@
   (treemacs-load-theme "nerd-icons")
 )
 
-;; Keep the terminal's own mouse selection in terminal Emacs (31+ turns this on)
-(xterm-mouse-mode -1)
+;; Enable mouse in all terminals (zellij)
+(add-hook 'tty-setup-hook #'xterm-mouse-mode)
 
 ;; Terminal Emacs: bar cursor in insert state and system clipboard (wl-copy),
 ;; like Doom's :os tty module
@@ -231,6 +231,12 @@
 (use-package eglot
   :ensure nil
   :hook (rust-ts-mode . eglot-ensure)
+  :config
+  ;; Tree-sitter already colors comments and strings, and Eglot's faces would
+  ;; cover whitespace-mode's marks
+  (setq eglot-semantic-token-types
+        (seq-difference eglot-semantic-token-types '("comment" "string"))
+  )
 )
 
 (use-package envrc

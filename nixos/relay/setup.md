@@ -81,3 +81,12 @@ HOST <hostname>
 ```
 
 `ssh <hostname>` will prompt for ssh password.
+
+## Minecraft
+
+```sh
+# Run Minecraft server, BlueMap CLI run as this user without sudo.
+sudo -iu minecraft
+zellij attach -c mc
+```
+

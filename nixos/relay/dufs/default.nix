@@ -21,9 +21,6 @@
     };
   };
 
-  # keep the uid of the old container user so existing files stay owned by dufs
-  users.users.dufs.uid = 990;
-
   systemd.services.dufs.serviceConfig = {
     # Allow dufs group (xiej user) to read dufs /src/dufs
     UMask = lib.mkForce "0007";

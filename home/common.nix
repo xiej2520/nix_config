@@ -99,8 +99,11 @@ in
   programs.zellij.enable = true;
   xdg.configFile."zellij".source = symlink /zellij;
 
-  xdg.configFile."yakuakerc".source = symlink /yakuakerc;
-  xdg.dataFile."konsole".source = symlink /konsole;
+  xdg.configFile."yakuakerc".source = symlink /kde/yakuakerc;
+  xdg.dataFile."konsole".source = symlink /kde/konsole;
+  xdg.dataFile."color-schemes/KlassyDarkCustom.colors".source = symlink /kde/KlassyDarkCustom.colors;
+  xdg.configFile."klassy/klassyrc".source = symlink /kde/klassyrc;
+  xdg.configFile."dolphinrc".source = symlink /kde/dolphinrc;
 
   home.file.".config/startup.py".source = symlink /startup.py;
 

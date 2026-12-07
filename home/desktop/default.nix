@@ -62,7 +62,6 @@ let
   # less used, heavy
   devPlusPackages = with pkgs; [
     android-studio
-    emacs
     #ghidra
     #github-desktop
     imhex

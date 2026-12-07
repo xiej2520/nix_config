@@ -4,6 +4,7 @@
   # inputs,
   # outputs,
   # lib,
+  config,
   pkgs,
   ...
 }:
@@ -12,7 +13,7 @@ let
   desktop = import ../desktop { inherit pkgs; };
 
   dotfiles = /home/xiej/nix_config/home/dotfiles;
-  # symlink = name: config.lib.file.mkOutOfStoreSymlink (dotfiles + name);
+  symlink = name: config.lib.file.mkOutOfStoreSymlink (dotfiles + name);
 
   # set "dev.containers.dockerPath": "podman-remote-vscode" in vscode settings.json,
   # (podman.socket is enabled by default via virtualisation.podman)
@@ -76,6 +77,19 @@ in
       jdt-language-server
     ];
   };
+
+  programs.emacs = {
+    enable = true;
+    package = pkgs.emacs-pgtk;
+    extraPackages = epkgs: [
+      epkgs.nix-mode
+      epkgs.nixfmt
+      epkgs.vterm
+      epkgs.treesit-grammars.with-all-grammars
+    ];
+  };
+  home.file.".config/emacs/init.el".source = symlink /emacs_basic/init.el;
+  home.file.".config/emacs/prismatic-pink-theme.el".source = symlink /emacs_basic/prismatic-pink-theme.el;
 
   programs.java = {
     enable = true;

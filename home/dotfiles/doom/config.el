@@ -13,9 +13,16 @@
 
 (setq-default indent-tabs-mode nil
               tab-width 2
+              fill-column 100
 )
 
 (add-hook! 'prog-mode-hook #'rainbow-delimiters-mode)
+(add-hook! '(prog-mode-hook text-mode-hook) #'display-fill-column-indicator-mode)
+
+;; Disable title bar and border on niri (GTK3 decoration is too big)
+(when (equal (getenv "XDG_CURRENT_DESKTOP") "niri")
+  (add-to-list 'default-frame-alist '(undecorated . t))
+)
 
 ;; Enable mouse in all terminals (zellij)
 (add-hook 'tty-setup-hook #'xterm-mouse-mode)

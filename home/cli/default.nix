@@ -13,6 +13,7 @@ let
     fd
 
     git
+    git-lfs
     ffmpeg-full
     imagemagick
     iperf

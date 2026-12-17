@@ -92,7 +92,7 @@ let
   };
 
   services.syncthing = {
-    enable = true;
+    enable = false;
     dataDir = "/home/data/Syncthing";
     openDefaultPorts = true;
     configDir = "/home/xiej/.config/syncthing";
@@ -108,21 +108,6 @@ let
         "virbr0" # virt-manager
       ];
     };
-  };
-
-  fonts = {
-    fontconfig = {
-      defaultFonts = {
-        emoji = [ "twitter-color-emoji" ];
-        monospace = [ "iMWritingMono Nerd Font" ];
-      };
-    };
-    packages = with pkgs; [
-      nerd-fonts.im-writing
-      #iosevka
-      monocraft
-      twitter-color-emoji
-    ];
   };
 
 in
@@ -161,7 +146,6 @@ in
   inherit programs;
   inherit services;
   inherit networking;
-  inherit fonts;
 
   environment.systemPackages = with pkgs; [
     gparted # on niri: sudo -E gparted

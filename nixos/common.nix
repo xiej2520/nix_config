@@ -28,12 +28,14 @@
     #in
     {
       settings = {
-        experimental-features = [ "nix-command"  "flakes"];
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
         # Opinionated: disable global registry
         flake-registry = "";
         # Workaround for https://github.com/NixOS/nix/issues/9574
         nix-path = config.nix.nixPath;
-        trusted-users = [ "xiej" ];
       };
       channel.enable = false;
 
@@ -44,6 +46,15 @@
       # Use github:nixos/nixpkgs/nixos-unstable#foo to get latest, instead of last switch.
       registry.nixpkgs-unstable.flake = inputs.nixpkgs-unstable;
     };
+
+  # Limit memory for builds to avoid OOM desktop freeze.
+  # Root builds (`sudo nixos-rebuild`) don't use the daemon and aren't affected.
+  systemd.services.nix-daemon.serviceConfig = {
+    MemoryHigh = "50%";
+    MemoryMax = "70%";
+    MemorySwapMax = "8G";
+    OOMPolicy = "continue";
+  };
 
   environment.systemPackages = with pkgs; [
     bat
@@ -59,6 +70,27 @@
     vim-full
     wget
   ];
+
+  # fallback if home fonts isn't set
+  fonts = {
+    fontconfig.defaultFonts = {
+      emoji = [ "Blobmoji" ];
+      #emoji = [ "Twitter Color Emoji" ];
+      monospace = [
+        "IosevkaLegible"
+        "Symbols Nerd Font Mono"
+      ];
+      sansSerif = [ "Lexend Deca" ];
+    };
+    packages = with pkgs; [
+      iosevka-legible
+      lexend
+      monocraft
+      nerd-fonts.symbols-only
+      noto-fonts-emoji-blob-bin
+      twitter-color-emoji
+    ];
+  };
 
   time.timeZone = "America/Chicago";
 

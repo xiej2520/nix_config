@@ -124,21 +124,6 @@ let
     };
   };
 
-  fonts = {
-    fontconfig = {
-      defaultFonts = {
-        emoji = [ "twitter-color-emoji" ];
-        monospace = [ "iMWritingMono Nerd Font" ];
-      };
-    };
-    packages = with pkgs; [
-      nerd-fonts.im-writing
-      iosevka
-      monocraft
-      twitter-color-emoji
-    ];
-  };
-
 in
 {
   imports = [
@@ -171,7 +156,6 @@ in
   inherit programs;
   inherit services;
   inherit networking;
-  inherit fonts;
 
   environment.systemPackages = with pkgs; [
     gparted # on niri: sudo -E gparted

@@ -144,7 +144,8 @@ in
     fontconfig = {
       enable = true;
       defaultFonts = {
-        emoji = [ "twitter-color-emoji" ];
+        emoji = [ "Blobmoji" ];
+        #emoji = [ "Twitter Color Emoji" ];
         #monospace = [ "iMWritingMono Nerd Font" ];
         monospace = [ "IosevkaLegible" "Symbols Nerd Font Mono"];
         sansSerif = [ "Lexend Deca" ];

@@ -47,7 +47,7 @@ echo "Using USER: '$USER'"
 if [ "$user_only" = false ]; then
   echo "Rebuilding and activating nixos"
   system_status=0
-  sudo HOST="$HOST" nixos-rebuild switch --flake ".#$HOST" || system_status=$?
+  nixos-rebuild switch --sudo --flake ".#$HOST" || system_status=$?
   if [ "$system_status" -ne 0 ]; then
     echo "NixOS switch failed (exit $system_status)." >&2
     if ! read -r -p "Continue with Home Manager anyway? [y/N] " continue_user; then

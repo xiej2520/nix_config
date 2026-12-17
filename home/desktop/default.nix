@@ -20,7 +20,7 @@ let
     transmission_4-qt
     vlc
 
-    wine
+    wineWow64Packages.full
     wl-clipboard-rs
   ];
 
@@ -86,6 +86,7 @@ let
     iosevka-legible
     lexend
 
+    nerd-fonts.im-writing
     nerd-fonts.symbols-only
 
     noto-fonts

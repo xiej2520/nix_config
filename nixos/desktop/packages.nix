@@ -74,31 +74,19 @@ in
   environment.systemPackages =
     pythonPackages
     ++ (with pkgs; [
-      distrobox
-      devenv
+      #distrobox
+      #devenv
       gparted
 
       llama-cpp-custom
       #llama-swap
     ]);
 
-  fonts = {
-    fontconfig = {
-      defaultFonts = {
-        emoji = [ "twitter-color-emoji" ];
-        monospace = [ "iMWritingMono Nerd Font" ];
-        #sansSerif = ["Lexend Deca"];
-      };
-    };
-    packages = with pkgs; [
-      nerd-fonts.im-writing # default, no ligatures
-      #nerd-fonts.FragmentMono # wider, less serifs
-      #nerd-fonts.Maple        # comic-ish, widths feel off
-      monocraft # nerd-fonts.Monocraft
-      nerd-fonts.monaspace # Neon
-      twitter-color-emoji
-    ];
-  };
+  fonts.packages = with pkgs; [
+    #nerd-fonts.FragmentMono # wider, less serifs
+    #nerd-fonts.Maple        # comic-ish, widths feel off
+    nerd-fonts.monaspace # Neon
+  ];
 
   environment.variables.EDITOR = "nvim";
 }

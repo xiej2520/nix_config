@@ -30,6 +30,7 @@ let
         matplotlib
         numpy
         pandas
+        polars
         requests
       ]
     ))

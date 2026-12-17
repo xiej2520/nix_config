@@ -8,6 +8,7 @@ let
     csvlens
     difftastic
 
+    erdtree
     eza
     fd
 

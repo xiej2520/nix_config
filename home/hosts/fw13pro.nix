@@ -70,6 +70,10 @@ in
       epkgs.treesit-grammars.with-all-grammars
     ];
   };
+  home.file.".config/doom/config.el".source = symlink /doom/config.el;
+  home.file.".config/doom/init.el".source = symlink /doom/init.el;
+  home.file.".config/doom/packages.el".source = symlink /doom/packages.el;
+  home.file.".config/doom/themes/prismatic-pink-theme.el".source = symlink /emacs_basic/prismatic-pink-theme.el;
 
   programs.java = {
     enable = true;

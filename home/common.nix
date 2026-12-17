@@ -78,6 +78,9 @@ in
 
   programs.fish = {
     enable = true;
+    shellInit = ''
+      set -gx PYTHONSTARTUP ~/.config/startup.py
+    '';
     plugins = [
       #{ name = "z"; src = pkgs.fishPlugins.z.src; }
       # tide configure --auto --style=Lean --prompt_colors='True color' --show_time=No --lean_prompt_height='One line' --prompt_spacing=Compact --icons='Few icons' --transient=No
@@ -130,10 +133,6 @@ in
 
   #home.file.".config/emacs/init.el".source = symlink /emacs_basic/init.el;
   #home.file.".config/emacs/prismatic-pink-theme.el".source = symlink /emacs_basic/prismatic-pink-theme.el;
-  home.file.".config/doom/config.el".source = symlink /doom/config.el;
-  home.file.".config/doom/init.el".source = symlink /doom/init.el;
-  home.file.".config/doom/packages.el".source = symlink /doom/packages.el;
-  home.file.".config/doom/themes/prismatic-pink-theme.el".source = symlink /emacs_basic/prismatic-pink-theme.el;
 
   programs.direnv = {
     enable = true;

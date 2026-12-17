@@ -175,6 +175,15 @@ in
 
   environment.systemPackages = with pkgs; [
     gparted # on niri: sudo -E gparted
+    (python3.withPackages (
+      python-pkgs: with python-pkgs; [
+        matplotlib
+        numpy
+        pandas
+        polars
+        requests
+      ]
+    ))
   ];
   environment.variables.EDITOR = "nvim";
 

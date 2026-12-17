@@ -8,7 +8,7 @@
 	sort = -committerdate
 [core]
 	autocrlf = input
-	safecrlf = true
+	safecrlf = warn
 	editor = nvim
 	ignorecase = false
 	excludesfile = ~/.gitignore
@@ -16,6 +16,7 @@
 	ui = auto
 [commit]
 	verbose = true
+	gpgsign = true
 [diff]
 	algorithm = histogram
 	colorMoved = plain

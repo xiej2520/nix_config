@@ -24,8 +24,12 @@ AnimationsSpeedRelativeSystem=10
 ButtonIconStyle=StyleMetro
 ButtonShape=ShapeFullHeightRectangle
 IconSize=IconSmall
+RoundAllCornersWhenNoBorders=false
+UseTitleBarColorForAllBorders=false
 WindowCornerRadius=0
 
 [WindowOutlineStyle]
 WindowOutlineAccentColorOpacityActive=100
+WindowOutlineAccentWithContrastOpacityInactive=50
 WindowOutlineStyleActive=WindowOutlineAccentColor
+WindowOutlineStyleInactive=WindowOutlineAccentWithContrast

@@ -92,8 +92,6 @@ let
     noto-fonts-cjk-serif
     noto-fonts-color-emoji
     noto-fonts-emoji-blob-bin
-
-    twitter-color-emoji
   ];
 
   minecraftPackages = with pkgs; [

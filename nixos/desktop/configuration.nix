@@ -34,6 +34,8 @@
     "x-systemd.automount"
   ];
   fileSystems."/".options = [ "compress=zstd:1" ];
+  # Fix Windows time
+  time.hardwareClockInLocalTime = true;
   services.btrfs.autoScrub = {
     enable = true;
     interval = "monthly";

@@ -45,9 +45,22 @@
       registry.nixpkgs-unstable.flake = inputs.nixpkgs-unstable;
     };
 
+  environment.systemPackages = with pkgs; [
+    bat
+    bottom
+    curl
+    difftastic
+    eza
+    fd
+    git
+    lsof
+    ripgrep
+    tree
+    vim-full
+    wget
+  ];
+
   time.timeZone = "America/Chicago";
-  # Fix Windows time
-  time.hardwareClockInLocalTime = true;
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";

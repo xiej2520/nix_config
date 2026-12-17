@@ -53,24 +53,6 @@ let
     };
   };
 
-  basePackages = (
-    with pkgs;
-    [
-      bat
-      bottom
-      curl
-      difftastic
-      erdtree
-      fd
-      git
-      lsof
-      ripgrep
-      tree
-      vim-full
-      wget
-    ]
-  );
-
   programs = {
     firefox.enable = true;
     neovim = {
@@ -171,6 +153,9 @@ in
     ];
   };
 
+  # Fix Windows time
+  time.hardwareClockInLocalTime = true;
+
   inherit boot;
   inherit hardware;
   inherit programs;
@@ -178,13 +163,11 @@ in
   inherit networking;
   inherit fonts;
 
-  environment.systemPackages =
-    basePackages
-    ++ (with pkgs; [
-      gparted # on niri: sudo -E gparted
-      nvidia-vaapi-driver
-      wl-clipboard-rs
-    ]);
+  environment.systemPackages = with pkgs; [
+    gparted # on niri: sudo -E gparted
+    nvidia-vaapi-driver
+    wl-clipboard-rs
+  ];
   environment.variables.EDITOR = "nvim";
 
   # xdg.portal.wlr.enable = true;

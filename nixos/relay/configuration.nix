@@ -37,10 +37,7 @@ in
         enable = true;
         configurationLimit = 5;
       };
-      efi = {
-        canTouchEfiVariables = true;
-        efiSysMountPoint = "/boot";
-      };
+      efi.canTouchEfiVariables = true;
     };
   };
 
@@ -56,7 +53,10 @@ in
 
   nix = {
     settings = {
-      experimental-features = ["nix-command" "flakes"];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
       flake-registry = "";
     };
     channel.enable = false;
@@ -95,17 +95,10 @@ in
 
   systemd.targets.multi-user.enable = true;
   # Enable passwordless sudo.
-  security.sudo.extraRules = [
-    {
-      users = [ username ];
-      commands = [
-        {
-          command = "ALL";
-          options = [ "NOPASSWD" ];
-        }
-      ];
-    }
-  ];
+  security.sudo = {
+    wheelNeedsPassword = false;
+    execWheelOnly = true;
+  };
 
   # Enable the OpenSSH daemon.
   services.openssh = {

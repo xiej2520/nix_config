@@ -6,6 +6,10 @@ email = "xiej2520@gmail.com"
 
 [ui]
 editor = "nvim"
+diff-formatter = ["difft", "--color=always", "$left", "$right"]
+
+[templates]
+draft_commit_description = "builtin_draft_commit_description_with_diff"
 
 [revset-aliases."closest_pushable(to)"]
 definition = 'heads(::to & mutable() & ~empty() & description(regex:".*"))'

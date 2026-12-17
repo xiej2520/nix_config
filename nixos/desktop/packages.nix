@@ -1,23 +1,5 @@
 { pkgs, outputs, ... }:
 let
-  basePackages = (
-    with pkgs;
-    [
-      bat
-      bottom
-      curl
-      difftastic
-      erdtree
-      fd
-      git
-      lsof
-      ripgrep
-      tree
-      vim-full
-      wget
-    ]
-  );
-
   ### Programs (with configuration options)
   programs = {
     firefox.enable = true;
@@ -89,8 +71,7 @@ in
 
   # Packages installed in system profile
   environment.systemPackages =
-    basePackages
-    ++ pythonPackages
+    pythonPackages
     ++ (with pkgs; [
       distrobox
       devenv

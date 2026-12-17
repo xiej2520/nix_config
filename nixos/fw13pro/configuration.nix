@@ -41,33 +41,12 @@ let
   # noctalia msg brightness-set 0.000005
   # sudo modprobe -r hid_multitouch && sudo modprobe hid_multitouch # to reload touchscreen and touchpad
 
-  basePackages = (
-    with pkgs;
-    [
-      bat
-      bottom
-      curl
-      difftastic
-      erdtree
-      fd
-      git
-      lsof
-      ripgrep
-      tree
-      vim-full
-      wget
-    ]
-  );
-
   programs = {
     firefox.enable = true;
     dconf.enable = true;
+    fish.enable = true;
     kdeconnect.enable = true;
-    kde-pim = {
-      kmail = false;
-      kontact = false;
-      merkuro = false;
-    };
+    kde-pim.enable = false; # no akonadi, kmail, kontact, merkuro
     neovim = {
       enable = true;
       defaultEditor = true;
@@ -194,12 +173,9 @@ in
   inherit networking;
   inherit fonts;
 
-  environment.systemPackages =
-    basePackages
-    ++ (with pkgs; [
-      gparted # on niri: sudo -E gparted
-      wl-clipboard-rs
-    ]);
+  environment.systemPackages = with pkgs; [
+    gparted # on niri: sudo -E gparted
+  ];
   environment.variables.EDITOR = "nvim";
 
   # github.com/NixOS/nixpkgs/issues/409986

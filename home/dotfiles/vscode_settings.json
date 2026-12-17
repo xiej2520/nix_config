@@ -144,13 +144,8 @@
         "editor.defaultFormatter": "jnoortheen.nix-ide"
     },
     "nix.enableLanguageServer": true,
-    "nix.serverPath": "nil",
+    "nix.serverPath": "nixd",
     "nix.serverSettings": {
-        // check https://github.com/oxalica/nil/blob/main/docs/configuration.md for all options available
-        "nil": {
-            "formatting": { "command": [ "nixfmt" ],
-            },
-        },
         // check https://github.com/nix-community/nixd/blob/main/nixd/docs/configuration.md for all nixd config
         "nixd": {
             "formatting": { "command": [ "nixfmt" ],

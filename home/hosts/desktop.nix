@@ -70,7 +70,6 @@ in
     package = pkgs.unstable.zed-editor;
     # launch zed . from a nix develop to use project-specific language servers
     extraPackages = with pkgs; [
-      nil
       nixd
       nixfmt
       rust-analyzer

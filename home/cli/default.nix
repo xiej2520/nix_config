@@ -18,7 +18,6 @@ let
     unstable.jujutsu
 
     nh
-    nil
     nixd
     nixfmt
 

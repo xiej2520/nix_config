@@ -59,6 +59,8 @@
     bottom
     curl
     difftastic
+    dust
+    erdtree
     eza
     fd
     git

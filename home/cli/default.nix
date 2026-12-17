@@ -7,6 +7,7 @@ let
     curl
     difftastic
 
+    dust
     erdtree
     eza
     fd

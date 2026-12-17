@@ -3,14 +3,15 @@
 # import = ["themes/prismatic-pink-black-contrast.toml"]
 
 [window]
-dimensions = { columns = 128, lines = 50 } # 50 is max lines for 1080p
+# 1x size 12: height above/below baseline round up to 16 + 5 => 21px per line * 48 = 1008px
+dimensions = { columns = 128, lines = 48 }
 
 [scrolling]
 history = 16384
 
 [font]
 normal = { family = "IosevkaLegible", style = "Regular" }
-size = 11
+size = 12 # 8px per character at 1x, 11 gets rounded down from 7.33 to 7
 
 [colors.primary]
 background = '#101014'

@@ -144,14 +144,7 @@ default_shell "fish"
 // 
 // on_force_close "quit"
  
-// Configure the scroll back buffer size
-// This is the number of lines zellij stores for each pane in the scroll back
-// buffer. Excess number of lines are discarded in a FIFO fashion.
-// (Requires restart)
-// Valid values: positive integers
-// Default value: 10000
-// 
-// scroll_buffer_size 10000
+scroll_buffer_size 16384
  
 // Provide a command to execute when copying text. The text will be piped to
 // the stdin of the program to perform the copy. This can be used with
@@ -509,6 +502,9 @@ theme "alacritty"
 
 terminal {
     font "IosevkaLegible"
+    font_size 12 // pt, 8px per character at 1x
+    copy_keys "Ctrl Shift c" "Ctrl Insert" "Alt c" // Map Alt+C to Ctrl+Insert in keyd
+    paste_keys "Ctrl Shift v" "Shift Insert" "Alt v" // Map Alt+V to Shift+Insert in keyd
 
     // Alacritty ANSI palette for `zellij terminal`
     theme {
@@ -536,4 +532,12 @@ terminal {
 
 // Alt+g for locking/unlocking (preset default), and disable all keys when locked.
 // Swap Alt/Ctrl, Alt+letter for modes, Ctrl+letter for quick action.
-keybinds preset="default" primary="Alt" secondary="Ctrl"
+keybinds preset="default" primary="Alt" secondary="Ctrl" {
+    // Terminals use Ctrl+=/- for zoom, so resize with Alt like the unswapped default.
+    shared_except "locked" {
+        unbind "Ctrl =" "Ctrl +" "Ctrl -"
+        bind "Alt =" "Alt +" { Resize "Increase"; }
+        bind "Alt -" { Resize "Decrease"; }
+    }
+}
+

@@ -118,7 +118,7 @@
   "buffer_font_features": {
     "calt": false, // no ligatures
   },
-  "buffer_font_size": 13.0,
+  "buffer_font_size": 14.0,
   "buffer_font_weight": 400.0,
   "buffer_line_height": {
     "custom": 1.25,

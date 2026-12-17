@@ -3,7 +3,6 @@
   users.groups.memos = { };
   users.users.memos = {
     isSystemUser = true;
-    uid = 991;
     group = "memos";
     home = "/var/lib/memos-container";
     createHome = true;

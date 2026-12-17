@@ -38,5 +38,6 @@ done
 #   sudo systemctl stop podman-memos.service
 #   sudo mv /var/lib/memos /var/lib/memos.old
 #   sudo tar --acls --xattrs --numeric-owner -xpf ~/backup/memos-<date>/files.tar -C /var/lib
+#   sudo chown -R memos:memos /var/lib/memos
 #   sudo systemctl start podman-memos.service
 # Delete /var/lib/memos.old once memos works.

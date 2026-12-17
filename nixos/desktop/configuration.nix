@@ -23,7 +23,7 @@
     ./hardware-configuration.nix
   ];
 
-  # Don't block boot if a disk is missing or Windows left NTFS dirty.appstream
+  # Don't block boot if a disk is missing or Windows left NTFS dirty.
   # hardware-configuration.nix gets regenerated, keep here.
   fileSystems."/mnt/Data".options = [
     "nofail"

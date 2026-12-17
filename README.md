@@ -20,7 +20,7 @@ export NIX_CONFIG="experimental-features = nix-command flakes"
 
 # 2. Generate host config `/etc/nixos/{configuration.nix, hardware-configuration.nix}`
 sudo nixos-generate-config
-cp ~/etc/nixos/hardware-configuration ./nixos/<HOST>/hardware-configuration
+cp /etc/nixos/hardware-configuration.nix ./nixos/<HOST>/hardware-configuration.nix
 
 # 3. Switch to config
 nix-shell -p home-manager

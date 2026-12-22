@@ -112,6 +112,7 @@ in
   # Enable the OpenSSH daemon.
   services.openssh = {
     enable = true;
+    authorizedKeysInHomedir = false;
     settings = {
       PermitRootLogin = "no";
       PasswordAuthentication = false;

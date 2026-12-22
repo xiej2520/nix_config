@@ -12,7 +12,7 @@ let
 in
 {
   services.forgejo-runner.instances.default = {
-    enable = false;
+    enable = true;
     settings = {
       runner = {
         capacity = 1;
@@ -25,7 +25,7 @@ in
       # Bypass nginx's JS cookie blocker
       server.connections.default = {
         url = "http://127.0.0.1:${toString config.services.forgejo.settings.server.HTTP_PORT}";
-        uuid = "f6fcf628-89bf-4148-a993-28c7ab34b1e0";
+        uuid = "30356134-6630-6165-3932-656638656237";
       };
       # Don't mount (root) podman socket into job containers ("-" is already default)
       container.docker_host = "-";

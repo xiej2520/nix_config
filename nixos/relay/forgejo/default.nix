@@ -56,6 +56,13 @@ in
     };
   };
 
+  # Forgejo uses its own git SSH keys in its home dir, need to make sshd read
+  # them due to authorizedKeysInHomedir = false.
+  services.openssh.extraConfig = ''
+    Match User ${cfg.user}
+      AuthorizedKeysFile %h/.ssh/authorized_keys
+  '';
+
   systemd.tmpfiles.rules = [
     "d '${config.services.forgejo.customDir}/templates' 0750 forgejo forgejo - -"
     "d '${config.services.forgejo.customDir}/public/assets/css' 0750 forgejo forgejo - -"

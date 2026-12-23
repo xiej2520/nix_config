@@ -30,6 +30,7 @@ in
     ./dufs
     ./minecraft
     ./tailscale
+    ./fail2ban
   ];
 
   _module.args = {

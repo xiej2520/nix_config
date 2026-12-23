@@ -41,8 +41,12 @@
     forceSSL = true;
     enableACME = true;
 
+    # separate log for fail2ban, allow 401s on other vhosts (Forgejo git over HTTPS)
     extraConfig = ''
       client_max_body_size 20G;
+
+      access_log /var/log/nginx/access.log; # keep default access.log
+      access_log /var/log/nginx/files.access.log;
     '';
 
     locations."/" = {
@@ -58,7 +62,23 @@
     };
   };
 
+  # Ban IPs for repeated wrong logins, only count 401s with a username.
+  # Browsers get 401 without a username before the login prompt, don't count those.
+  services.fail2ban.jails.dufs.settings = {
+    filter = "dufs-auth";
+    backend = "auto";
+    logpath = "/var/log/nginx/files.access.log";
+    port = "http,https";
+    maxretry = 5;
+    findtime = "10m";
+  };
+  environment.etc."fail2ban/filter.d/dufs-auth.conf".text = ''
+    [Definition]
+    failregex = ^<HOST> - (?!-\s)\S+ \[\] "[^"]*" 401\s
+  '';
+
   systemd.tmpfiles.rules = [
     "d /srv/dufs 2770 dufs dufs -"
   ];
 }
+

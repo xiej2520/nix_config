@@ -1,0 +1,45 @@
+# Runs on relay's Forgejo runner when the GitHub mirror syncs.
+name: check
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    container:
+      image: docker.io/nixos/nix:2.35.6
+    env:
+      NIX_CONFIG: |
+        experimental-features = nix-command flakes
+    steps:
+      # actions/checkout needs node, which this image doesn't have
+      - name: Checkout
+        run: |
+          git init -q
+          git fetch -q --depth 1 "${GITHUB_SERVER_URL%/}/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+
+      # Only evaluates: relay is aarch64 and can't build the x86_64 hosts.
+      - name: Evaluate all hosts and homes
+        run: |
+          # Assigned first, since a failure inside `for x in $(...)` is ignored.
+          hosts=$(nix eval --raw .#nixosConfigurations --apply 'c: toString (builtins.attrNames c)')
+          homes=$(nix eval --raw .#homeConfigurations --apply 'c: toString (builtins.attrNames c)')
+
+          failed=0
+          check() {
+            echo "== $1"
+            nix eval --raw ".#$1.drvPath" && echo || failed=1
+          }
+          for host in $hosts; do
+            check "nixosConfigurations.$host.config.system.build.toplevel"
+          done
+          for home in $homes; do
+            check "homeConfigurations.\"$home\".activationPackage"
+          done
+          exit $failed
+
+      - name: Build relay
+        run: nix build --no-link --print-build-logs .#nixosConfigurations.relay.config.system.build.toplevel
+

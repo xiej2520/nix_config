@@ -128,6 +128,8 @@
     '';
   };
 
+  # log in once with `sudo tailscale up`
+  services.tailscale.enable = true;
   time.timeZone = "America/Chicago";
 
   # Select internationalisation properties.

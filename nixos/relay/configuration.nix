@@ -29,6 +29,7 @@ in
     ./memos
     ./dufs
     ./minecraft
+    ./tailscale
   ];
 
   _module.args = {

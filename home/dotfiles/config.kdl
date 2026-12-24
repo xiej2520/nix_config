@@ -123,8 +123,6 @@ output "eDP-1" {
 // Find more information on the wiki:
 // https://yalter.github.io/niri/Configuration:-Layout
 layout {
-    // Set gaps around windows in logical pixels.
-    gaps 0
 
     // When to center a column when changing focus, options are:
     // - "never", default behavior, focusing an off-screen column will keep at the left
@@ -158,8 +156,18 @@ layout {
     // If you leave the brackets empty, the windows themselves will decide their initial width.
     // default-column-width {}
 
-    shadow {
-        off
+    // Set gaps around windows in logical pixels.
+    gaps 0
+    // gaps 1 // for focus ring/shadow
+
+    /- shadow {
+        on
+        softness 0
+        spread 1
+        offset x=0 y=0
+        // solid, so overlapping outlines keep the same shade
+        color "#6B1C50"
+        inactive-color "#6B1C50"
     }
 
     // By default focus ring and border are rendered as a solid background rectangle
@@ -212,7 +220,7 @@ layout {
         off
 
         width 1
-        active-color "#ffc87f"
+        active-color "#FF1277"
         inactive-color "#505050"
 
         // Color of the border around windows that request your attention.
@@ -515,12 +523,12 @@ binds {
 
 
     Mod+R { switch-preset-column-width; }
-    // Cycling through the presets in reverse order is also possible.
-    // Mod+R { switch-preset-column-width-back; }
-    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Shift+R { switch-preset-column-width-back; }
     Mod+Ctrl+R { reset-window-height; }
+    Mod+Ctrl+Shift+R { switch-preset-window-height; }
 
     Mod+F { maximize-column; }
+    Mod+M { maximize-window-to-edges; }
     Mod+Shift+F { fullscreen-window; }
     Mod+Ctrl+F { expand-column-to-available-width; }
 
@@ -602,16 +610,22 @@ binds {
     }
 
     // Noctalia Audio & Brightness
-    XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up 1"; }
-    Shift+XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up 5"; }
-    XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down 1"; }
-    Shift+XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down 5"; }
-    XF86AudioMute { spawn-sh "noctalia msg volume-mute"; }
+    XF86AudioRaiseVolume       allow-when-locked=true { spawn-sh "noctalia msg volume-up 1"; }
+    Shift+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up 5"; }
+    XF86AudioLowerVolume       allow-when-locked=true { spawn-sh "noctalia msg volume-down 1"; }
+    Shift+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down 5"; }
+    XF86AudioMute              allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
 
-    XF86MonBrightnessUp { spawn-sh "noctalia msg brightness-up 1"; }
-    XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down 1"; }
+    XF86AudioPlay    allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioStop    allow-when-locked=true { spawn-sh "noctalia msg media stop"; }
+    XF86AudioPrev    allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
+    XF86AudioNext    allow-when-locked=true { spawn-sh "noctalia msg media next"; }
+    XF86AudioMicMute allow-when-locked=true { spawn-sh "noctalia msg mic-mute"; }
+
+    XF86MonBrightnessUp       allow-when-locked=true { spawn-sh "noctalia msg brightness-up 1"; }
+    XF86MonBrightnessDown     allow-when-locked=true { spawn-sh "noctalia msg brightness-down 1"; }
     // fn + Mod + F7, lowest brightness on China Star Optoelectronics Technology Co., Ltd MND508ZB1-1
-    Mod+XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-set 0.000005"; }
+    Mod+XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-set 0.000005"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

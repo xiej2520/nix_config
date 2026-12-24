@@ -66,7 +66,10 @@ bindings = [
   #{ key = 'V', mods = 'Control', action = 'Paste' },
   #{ key = 'V', mods = 'Control|Shift', chars = "\u0016" },
   #{ key = "C", mods = "Alt", action = "Copy" }, # conflicts with Alt+C fzf
-  { key = "V", mods = "Alt", action = "Paste" },
+  { key = "V", mods = "Alt", action = "Paste" }, # hosts without keyd
+  { key = "Insert", mods = "Control", action = "Copy" }, # keyd Alt+C
+  # use clipboard instead of primary (PasteSelection)
+  { key = "Insert", mods = "Shift", action = "Paste" }, # keyd Alt+V
 ]
 
 [selection]

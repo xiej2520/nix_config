@@ -100,7 +100,20 @@ let
     enable = true;
     keyboards.default = {
       ids = [ "*" ]; # all keyboards
-      settings.main.rightcontrol = "sysrq"; # print in Linux
+      settings = {
+        main.rightcontrol = "sysrq"; # print in Linux
+        # Mac-like shortcuts with left Alt instead of Cmd.
+        alt = {
+          a = "C-a"; # select all
+          # C-insert copy and S-insert paste work in terminals.
+          # Don't map S-delete for cut, it's permanent delete in dolphin.
+          c = "C-insert";
+          v = "S-insert";
+          x = "C-x";
+          z = "C-z"; # undo
+        };
+        "alt+shift".z = "C-S-z"; # redo
+      };
     };
   };
 

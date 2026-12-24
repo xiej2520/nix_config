@@ -534,15 +534,6 @@ terminal {
     }
 }
 
-// Alt+a for locking/unlocking, and disable all keys when locked.
+// Alt+g for locking/unlocking (preset default), and disable all keys when locked.
 // Swap Alt/Ctrl, Alt+letter for modes, Ctrl+letter for quick action.
-keybinds preset="default" primary="Alt" secondary="Ctrl" {
-    locked {
-        unbind "Alt g"
-        bind "Alt a" { SwitchToMode "Normal"; }
-    }
-    shared_except "locked" {
-        unbind "Alt g"
-        bind "Alt a" { SwitchToMode "Locked"; }
-    }
-}
+keybinds preset="default" primary="Alt" secondary="Ctrl"

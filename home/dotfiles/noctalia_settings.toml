@@ -21,6 +21,7 @@ warning_threshold = 25
 show_week_numbers = true
 
 [desktop_widgets]
+enabled = true
 schema_version = 2
 widget_order = [
     "desktop-widget-0000000000000001",
@@ -190,7 +191,7 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -217,7 +218,7 @@ widget_order = [ "lockscreen-login-box@eDP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -240,6 +241,7 @@ corner_radius_scale = 0.0
 font_family = "Lexend Deca"
 launch_apps_as_systemd_services = true
 panel_anchor_bar = "default"
+polkit_agent = true
 popup_shadows = false
 
     [shell.animation]

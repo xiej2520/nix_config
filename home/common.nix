@@ -94,6 +94,7 @@ in
       }
     ];
   };
+  programs.zoxide.enable = true; # z NAME to jump to a directory, zi to pick
   programs.fzf.enable = true; # https://andrew-quinn.me/fzf/
 
   programs.alacritty.enable = true;

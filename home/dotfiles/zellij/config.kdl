@@ -502,6 +502,8 @@ theme "alacritty"
 
 terminal {
     font "IosevkaLegible"
+    ligatures false
+    middle_click_paste false
     font_size 12 // pt, 8px per character at 1x
     copy_keys "Ctrl Shift c" "Ctrl Insert" "Alt c" // Map Alt+C to Ctrl+Insert in keyd
     paste_keys "Ctrl Shift v" "Shift Insert" "Alt v" // Map Alt+V to Shift+Insert in keyd

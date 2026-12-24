@@ -90,6 +90,42 @@
     ];
   };
 
+  programs.firefox = {
+    preferencesStatus = "default";
+    preferences = {
+      "browser.toolbars.bookmarks.visibility" = "always";
+      "browser.uidensity" = 1; # compact
+      "layout.css.prefers-color-scheme.content-override" = 0; # dark theme
+      "sidebar.verticalTabs" = true;
+      "toolkit.legacyUserProfileCustomizations.stylesheets" = true; # enable userChrome.css
+
+      "widget.gtk.overlay-scrollbars.enabled" = false; # always show scrollbars
+      "widget.gtk.rounded-bottom-corners.enabled" = false;
+      "widget.non-native-theme.scrollbar.size.override" = 20;
+      "widget.non-native-theme.scrollbar.style" = 4; # square
+
+      "browser.tabs.insertAfterCurrent" = true;
+      "browser.tabs.unloadOnLowMemory" = true;
+      "general.autoScroll" = true;
+      "ui.context_menus.after_mouseup" = true; # don't click menu item on right click release
+
+      "browser.download.useDownloadDir" = false; # ask where to save
+      "browser.ml.chat.menu" = false;
+      "devtools.toolbox.host" = "right";
+      "extensions.formautofill.creditCards.enabled" = false;
+      "signon.autofillForms" = false;
+    };
+    # not allowed in preferences
+    autoConfig = ''
+      defaultPref("findbar.highlightAll", true);
+      defaultPref("middlemouse.paste", false);
+      defaultPref("font.name.monospace.x-western", "iMWritingMono Nerd Font");
+      defaultPref("font.name.sans-serif.x-western", "Lexend Deca");
+      defaultPref("font.name.serif.x-western", "Lexend Deca");
+      defaultPref("font.name-list.emoji", "Twitter Color Emoji, Blobmoji, Noto Color Emoji, Twemoji Mozilla");
+    '';
+  };
+
   time.timeZone = "America/Chicago";
 
   # Select internationalisation properties.

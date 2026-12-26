@@ -36,6 +36,7 @@ HOST=<HOSTNAME> USER=<USERNAME> ./switch.sh
 | WORKING-DESKTOP | `nixos/desktop/` | `home/hosts/desktop.nix` |
 | WORKING-LAPTOP | `nixos/laptop/` | `home/hosts/laptop.nix` |
 | FW13PRO | `nixos/fw13pro/` | `home/hosts/fw13pro.nix` |
+| WSL | `nixos/wsl/` | `home/hosts/wsl.nix` |
 | relay | `nixos/relay/` (setup: `nixos/relay/setup.md`) | none |
 
 ```text
@@ -140,39 +141,6 @@ Custom modules with options/configurations go under `modules/nixos` or `modules/
 Add to `modules/nixos/default.nix` or `modules/home-manager/default.nix`.
 
 [NixOS Modules](https://wiki.nixos.org/wiki/NixOS_modules)
-
-### WSL
-
-[NixOS-WSL](https://github.com/nix-community/NixOS-WSL?tab=readme-ov-file)
-
-[Documentation](https://nix-community.github.io/NixOS-WSL/index.html)
-
-1. Enable WSL
-
-   ```Powershell
-   wsl --install --no-distribution
-   ```
-
-2. Download [`nixos-wsl.tar.gz`](https://github.com/nix-community/NixOS-WSL/releases/latest).
-3. Import
-
-   ```Powershell
-   wsl --import NixOS --version 2 $env:USERPROFILE\NixOS\ nixos-wsl.tar.gz
-   ```
-
-4. Run
-
-   ```Powershell
-   wsl -d NixOS
-   ```
-
-### distrobox
-
-```shell
-distrobox create -n ubuntu -i ubuntu:latest -H ~/ubuntu
-distrobox create -n ubuntu -i ubuntu:latest -H ~/ubuntu --additional-packages "systemd libpam-systemd pipewire-audio-client-libraries"
-distrobox enter ubuntu
-```
 
 ### nvim subtree (deprecated)
 

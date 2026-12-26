@@ -5,7 +5,6 @@ let
     below
     bottom
     curl
-    csvlens
     difftastic
 
     erdtree
@@ -14,8 +13,6 @@ let
 
     git
     git-lfs
-    ffmpeg-full
-    imagemagick
     iperf
     unstable.jujutsu
 
@@ -35,11 +32,14 @@ let
     #awscli2
     binsider
     chafa
+    csvlens
     fq
     gh
     jq
     msedit
 
+    ffmpeg-full
+    imagemagick
     yt-dlp
   ];
 in

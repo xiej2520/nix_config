@@ -20,16 +20,21 @@
     # You can also split up your configuration and import pieces of it here:
     # ./users.nix
 
-    # Import your generated (nixos-generate-config) hardware configuration
-    ./hardware-configuration.nix
+    # no hardware-configuration.nix, NixOS-WSL handles filesystems and boot
   ];
   # wsl config
   wsl = {
     enable = true;
     defaultUser = "xiej";
+    # startMenuLaunchers = true;
+    # useWindowsDriver = true; # bridge from linux hardware.graphics to windows
   };
+  # NixOS-WSL enables this by default, mesa + llvm are ~880 MB
+  hardware.graphics.enable = lib.mkForce false;
 
   nixpkgs = {
+    # normally set by hardware-configuration.nix
+    hostPlatform = "x86_64-linux";
     # You can add overlays here
     overlays = [
       # Add overlays your own flake exports (from overlays and pkgs dir):
@@ -76,8 +81,16 @@
   ];
   environment.variables.EDITOR = "vim";
 
-  # TODO: Set your hostname
-  networking.hostName = "WORKING_TABLET_WSL";
+  # reduce system size, man pages are kept
+  documentation = {
+    doc.enable = false;
+    info.enable = false;
+    nixos.enable = false;
+  };
+  programs.nano.enable = false;
+  system.tools.nixos-generate-config.enable = false; # pulls in btrfs/bcachefs tools
+
+  networking.hostName = "WSL";
 
   # TODO: Configure your system-wide user settings (groups, etc), add more users as needed.
   users.users = {
@@ -105,5 +118,5 @@
   };
 
   # https://wiki.nixos.org/wiki/FAQ/When_do_I_update_stateVersion
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

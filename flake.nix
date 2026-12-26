@@ -14,7 +14,9 @@
 
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    #nixos-wsl.url = "github:nix-community/nixos-wsl";
+
+    nixos-wsl.url = "github:nix-community/NixOS-WSL/release-26.11";
+    nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
 
     disko = {
       url = "github:nix-community/disko/v1.13.0";
@@ -28,7 +30,7 @@
     home-manager,
     disko,
     nixos-hardware,
-    #nixos-wsl,
+    nixos-wsl,
     ...
   } @ inputs: let
     inherit (self) outputs;
@@ -84,14 +86,13 @@
           nixos-hardware.nixosModules.framework-intel-core-ultra-series3
         ];
       };
-      # untested right now!
-      #WSL = nixpkgs.lib.nixosSystem {
-      #  specialArgs = {inherit inputs outputs;};
-      #  modules = [
-      #    ./nixos/wsl/configuration.nix
-      #    nixos-wsl.nixosModules.wsl
-      #  ];
-      #};
+      WSL = nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs outputs; };
+        modules = [
+          ./nixos/wsl/configuration.nix
+          nixos-wsl.nixosModules.default
+        ];
+      };
     };
 
     # Standalone home-manager configuration entrypoint
@@ -120,14 +121,13 @@
           ./home/hosts/fw13pro.nix
         ];
       };
-      #"xiej@WSL" = home-manager.lib.homeManagerConfiguration {
-      #  pkgs = nixpkgs.legacyPackages.x86_64-linux; # Home-manager requires 'pkgs' instance
-      #  extraSpecialArgs = {inherit inputs outputs;};
-      #  modules = [
-      #    # > Our main home-manager configuration file <
-      #    ./home/hosts/desktop.nix
-      #  ];
-      #};
+      "xiej@WSL" = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        extraSpecialArgs = {inherit inputs outputs;};
+        modules = [
+          ./home/hosts/wsl.nix
+        ];
+      };
     };
   };
 }

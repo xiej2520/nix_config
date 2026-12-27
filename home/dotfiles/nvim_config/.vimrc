@@ -42,6 +42,39 @@ augroup filetype_indent
   autocmd Filetype markdown setlocal expandtab tabstop=2 shiftwidth=2
 augroup END
 
+" Detect tabs/spaces and indent width from the file
+function! s:DetectIndent() abort
+  let tabs = 0
+  let widths = {2: 0, 4: 0, 8: 0}
+  let prev = 0
+  for lnum in range(1, min([1000, line('$')]))
+    let line = strpart(getline(lnum), 0, 32) " check first 32 chars of line after loading
+    if line =~ '^\t'
+      let tabs += 1
+    elseif line =~ '\S' && line !~ '^\s*\*' " skip blank lines and /** */ comments
+      let cur = len(matchstr(line, '^ *'))
+      if has_key(widths, cur - prev)
+        let widths[cur - prev] += 1
+      endif
+      let prev = cur
+    endif
+  endfor
+  let best = max(widths)
+  if tabs > best
+    setlocal noexpandtab
+  elseif best > 0
+    let width = widths[2] == best ? 2 : widths[4] == best ? 4 : 8
+    let &l:shiftwidth = width
+    let &l:tabstop = width
+    setlocal expandtab
+  endif
+endfunction
+augroup detect_indent
+  autocmd!
+  autocmd BufReadPost * call s:DetectIndent()
+augroup END
+packadd! editorconfig " .editorconfig overrides detection
+
 " Use faster NFA regexp engine for JS/TS/JSX/TSX, old engine backtracking times out
 augroup fast_syntax_engine
   autocmd!

@@ -11,6 +11,7 @@
       evil-vsplit-window-right t
 )
 
+;; To change indent for current file: M-x doom/set-indent-width, SPC t I for tabs/spaces
 (setq-default indent-tabs-mode nil
               tab-width 2
               fill-column 100
@@ -85,6 +86,16 @@
       :nvm "C-k" #'evil-window-up
       :nvm "C-l" #'evil-window-right
 )
+
+;; Select all with Ctrl+A in normal/visual/insert modes
+(defun my/select-all ()
+  (interactive)
+  (evil-visual-select (point-min) (point-max) 'line)
+)
+(map! :nvi "C-a" #'my/select-all)
+
+;; Don't lowercase the selection by accident, use gu
+(map! :v "u" #'ignore)
 
 (after! whitespace
   (setq whitespace-style '(face spaces space-mark tabs tab-mark trailing newline newline-mark)

@@ -4,6 +4,7 @@
 
 local opt = vim.opt
 
+-- To change indent for current file: `:setlocal sw=4 ts=4 et` (`noet` for tabs)
 opt.relativenumber = false
 opt.fixendofline = false
 opt.listchars = "space:·,lead:.,tab:>|,trail:~,extends:>,precedes:<"

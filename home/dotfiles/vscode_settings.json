@@ -164,6 +164,10 @@
 
 
     "vscode-neovim.neovimExecutablePaths.win32": "C:\\Program Files\\Neovim\\bin\\nvim.exe",
+    // remove a, b
+    "vscode-neovim.ctrlKeysForNormalMode": [
+        "d", "e", "f", "h", "i", "j", "k", "l", "m", "o", "r", "t", "u", "v", "w", "x", "y", "z", "/", "]"
+    ],
     "extensions.experimental.affinity": {
         "asvetliakov.vscode-neovim": 1
     },

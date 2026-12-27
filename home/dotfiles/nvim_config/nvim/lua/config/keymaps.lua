@@ -13,6 +13,12 @@ map("v", "<S-Tab>", "<gv", { noremap=true })
 -- Shift-Tab unindents in insert mode
 map("i", "<S-Tab>", "<C-d>", { noremap = true })
 
+-- Select all, replaces the default increment number
+map({ "n", "x", "i" }, "<C-a>", "<Esc>ggVG", { desc = "Select All" })
+
+-- Don't lowercase the selection by accident, use gu
+map("x", "u", "<Nop>")
+
 -- Buffer switching, needs a terminal that sends Ctrl-Tab
 map("n", "<C-Tab>", "<cmd>bnext<cr>", { desc = "Next Buffer" })
 map("n", "<C-S-Tab>", "<cmd>bprevious<cr>", { desc = "Prev Buffer" })

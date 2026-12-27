@@ -25,6 +25,8 @@
   ;; utf-8 everywhere
   (set-language-environment "UTF-8")
 
+  ;; To change indent for current file: M-: (setq-local tab-width 4 evil-shift-width 4)
+  ;; Automatic indent also needs the mode's own variable, e.g. c-basic-offset in java-mode
   ;; spaces instead of tabs
   (setq-default indent-tabs-mode nil)
   (setq-default tab-width 2)
@@ -110,6 +112,20 @@
     "C-k" #'evil-window-up
     "C-l" #'evil-window-right)
 )
+
+;; Select all with Ctrl+A in normal/visual/insert modes
+(defun my/select-all ()
+  (interactive)
+  (evil-visual-select (point-min) (point-max) 'line)
+)
+(general-define-key
+  :states '(normal visual insert)
+  "C-a" #'my/select-all)
+
+;; Don't lowercase the selection by accident, use gu
+(general-define-key
+  :states 'visual
+  "u" #'ignore)
 
 (use-package rainbow-delimiters
   :hook (prog-mode . rainbow-delimiters-mode))

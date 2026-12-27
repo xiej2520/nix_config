@@ -11,14 +11,21 @@ endif
 
 set regexpengine=0  " use automatic regex engine selection
 
+set hidden                  " switch files without saving first
+set autoread                " reload files changed outside vim
+set ttimeout ttimeoutlen=50 " no delay after Esc
+set belloff=all             " no beeping
+
 syntax on
 filetype plugin indent on
 
 " editing
 :set autoindent
 :set smartindent
+" To change indent for current file: `:setlocal ts=4 sw=4 et` (`noet` for tabs)
 :set tabstop=2    " width of hard tab
 :set shiftwidth=2 " size of indent
+" :set expandtab " tabs to spaces
 :set smarttab
 :set shiftround " round indent to a multiple of shiftwidth
 :set formatoptions+=j " strip comment leader when joining lines with J
@@ -31,7 +38,7 @@ filetype plugin indent on
 augroup filetype_indent
   autocmd!
   autocmd Filetype python setlocal expandtab tabstop=4 shiftwidth=4 " tabs to 4 spaces in python
-  autocmd Filetype rust setlocal expandtab tabstop=2 shiftwidth=2
+  autocmd Filetype rust setlocal expandtab tabstop=4 shiftwidth=4
   autocmd Filetype markdown setlocal expandtab tabstop=2 shiftwidth=2
 augroup END
 
@@ -58,12 +65,14 @@ augroup END
 :set scrolloff=4
 :set wildmenu
 :set wildmode=longest:full,full
+:set wildoptions=pum " completion menu as a popup
 :set splitright
 :set splitbelow
 :set title
 :set confirm
 :set laststatus=1
 :set showcmd
+:set display=lastline " show long wrapped lines instead of @
 :set nowrap "set wrap
 
 :set mouse=a
@@ -92,6 +101,18 @@ nnoremap <S-Tab> <<
 " Stay in visual mode after indenting
 vnoremap <Tab> >gv
 vnoremap <S-Tab> <gv
+xnoremap > >gv
+xnoremap < <gv
+" Shift-Tab unindents in insert mode
+inoremap <S-Tab> <C-d>
+
+" Select all, replace default increment number
+nnoremap <C-a> <Esc>ggVG
+xnoremap <C-a> <Esc>ggVG
+inoremap <C-a> <Esc>ggVG
+
+" Don't lowercase the selection by accident, use gu
+xnoremap u <Nop>
 
 " Better up/down with gj/gk for wrapped lines (1j/1k for default behavior)
 nnoremap <expr> j v:count == 0 ? 'gj' : 'j'
@@ -121,8 +142,8 @@ nnoremap <A-k> :execute 'move .-' . (v:count1 + 1)<CR>==
 inoremap <A-j> <Esc>:execute 'm .+1'<CR>==gi
 inoremap <A-k> <Esc>:execute 'm .-2'<CR>==gi
 " Move Lines in visual mode
-vnoremap <A-j> :<C-u>execute \"'<,'>move '>+\" . v:count1<CR>gv=gv
-vnoremap <A-k> :<C-u>execute \"'<,'>move '<-\" . (v:count1 + 1)<CR>gv=gv
+vnoremap <A-j> :<C-u>execute "'<,'>move '>+" . v:count1<CR>gv=gv
+vnoremap <A-k> :<C-u>execute "'<,'>move '<-" . (v:count1 + 1)<CR>gv=gv
 
 " Custom commands
 

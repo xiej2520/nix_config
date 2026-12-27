@@ -23,6 +23,9 @@
     "bindings": {
       "tab": "editor::Indent",
       "shift-tab": "editor::Outdent",
+      "ctrl-a": "editor::SelectAll",
+      "ctrl-b": "project_panel::Toggle",
+      "space e": "project_panel::Toggle",
     },
   },
   {
@@ -30,11 +33,16 @@
     "bindings": {
       "tab": "editor::Indent",
       "shift-tab": "editor::Outdent",
+      "ctrl-a": "editor::SelectAll",
+      "ctrl-b": "project_panel::Toggle",
+      "u": null, // don't lowercase by accident, use gu
+      "g u": "vim::ConvertToLowerCase",
     },
   },
   {
     "context": "Workspace",
     "bindings": {
+      "ctrl-b": "project_panel::Toggle",
       "ctrl-h": "workspace::ActivatePaneLeft",
       "ctrl-l": "workspace::ActivatePaneRight",
       "ctrl-k": "workspace::ActivatePaneUp",
